@@ -4,6 +4,6 @@
 Last update: 11.12.2022
 
 ## Table of contents
-1. About
-2. Architecture
-3. Game objects
+1. [[About|About]]
+2. [[Architecture|Architecture]]
+
