@@ -2,8 +2,9 @@
 
 ## 1. Overall structure
 ## 2. Game Window & Game Loop
-## 3. Components
+## 3. Interactive components
 ## 4. Non-interactive components
+## 5. Game objects
 
 ### 1. Overall structure
 
@@ -113,3 +114,15 @@ void GameLoop::onNotify(Message message) {
 ```
 
 This events stop the game loop execution, which is disabling the game.
+
+### 3. Interactive components
+Interactive components are classes that inherit from `BusNode` class, therefore these components can emit and receive events:
+- Position
+- Physics
+- Sprite
+- Level
+- LevelManager
+- Camera
+- Renderer
+
+### Position
