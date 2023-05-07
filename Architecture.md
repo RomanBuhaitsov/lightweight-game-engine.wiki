@@ -65,4 +65,51 @@ The rendering process works in the following manner:
 
 ### Game Loop:
 
+The Game Loop is a class that manages the overall flow of the game. 
+It orchestrates the following components:
+- LevelManager  
+- I/O  
+- GameWindow  
+- MessageBus  
+Component updates are performed in an endless loop, which includes updating the game content and displaying it on the screen.  
+The entire process can be visualised as follows: 
 
+![game_loop](https://github.com/RomanBuhaitsov/lightweight-game-engine/blob/main/docs/images/game_loop.png)
+
+The corresponding code is presented here:
+```
+void GameLoop::run() {
+  this->levels->start();
+  int loops;
+  auto next_game_tick = SDL_GetTicks64();
+  while (this->game_running) {
+    loops = 0;
+    while (SDL_GetTicks64() > next_game_tick && loops < this->max_frameskip) {
+      this->io->update();
+      this->window->update();
+      this->message_bus->notify();
+      next_game_tick += this->skip_ticks;
+      loops++;
+    }
+    this->window->present();
+  }
+}
+```
+
+As illustrated, two loops are utilized in the process. This is because the game content must be updated as quickly as possible, while rendering is performed at a fixed frame rate.
+
+The Game Loop responds to these two events:
+```
+void GameLoop::onNotify(Message message) {
+  switch (message.getEvent()) {
+  case MessageEvent::ESCAPE_PRESSED:
+  case MessageEvent::QUIT:
+    this->game_running = false;
+    break;
+  default:
+    break;
+  }
+}
+```
+
+This events stop the game loop execution, which is disabling the game.
