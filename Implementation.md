@@ -1,10 +1,11 @@
 ## Implementation documentation
 
 ## 1. Overall structure
-## 2. Game Window & Game Loop
-## 3. Interactive components
-## 4. Non-interactive components
-## 5. Game objects
+## 2. Design patterns
+## 3. Game Window & Game Loop
+## 4. Interactive components
+## 5. Non-interactive components
+## 6. Game objects
 
 ### 1. Overall structure
 
@@ -47,7 +48,14 @@ Example Events:
 The message bus operates by maintaining a list of receivers, which are added during the initialization of a BusNode object. Each implementation of BusNode must define an onNotify method, which establishes the behavior upon receiving an event. Within the onNotify method, a switch-case block delineates the handling for individual event types. The message bus invokes this action using its notify method.
 
 
-### 2. Game Window & Game Loop
+### 2. Design patterns
+The Lightweight Game Engine employs several design patterns:
+
+- Builder & Factory: These patterns are used in game object creation. The Builder pattern provides information on the components that need to be added to an Entity to create fully functional game objects, while also simplifying the creation process. The Factory pattern creates complete game objects, requiring only necessary arguments such as the message bus and (x, y) coordinates.  
+- Observer: Every component constantly listens for events from other components.  
+- During the implementation, the use of singletons was avoided as they are considered an anti-pattern, making testing more difficult. Instead, dependency injection was employed. However, there is one exception - the b2World (GAME object in the code) uses a singleton pattern because only one instance of the game should exist at any given time.  
+
+### 3. Game Window & Game Loop
 
 Game Window and Game Loop are fundamental components in defining the core behavior of an application.
 
@@ -117,7 +125,7 @@ void GameLoop::onNotify(Message message) {
 
 This events stop the game loop execution, which is disabling the game.
 
-### 3. Interactive components
+### 4. Interactive components
 Interactive components are classes that inherit from `BusNode` class, therefore these components can emit and receive events:
 - Position
 - Physics
