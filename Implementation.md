@@ -8,6 +8,8 @@
 
 ### 1. Overall structure
 
+The primary objective of this C++ package's architecture is to facilitate seamless extensibility. The design aims to simplify the process of incorporating new functionalities while minimizing concerns related to dependency management and preventing circular dependencies.
+
 A gaming system is composed of multiple components, each assigned to a specific function. Occasionally, one component may rely on another to function effectively, such as the 'Position' component depending on 'I/O' information for movement execution. In the absence of an organized method for managing these dependencies, the system could become exceedingly complex.
 
 To address this challenge, a messaging system can be employed, such as a 'message bus'. Rather than interacting with individual components directly, each component generates messages that are disseminated to every other component, including the originator. Every class engaged with the gaming system is connected to the message bus, providing seamless communication. This approach allows for the flexible transmission of events and associated data at any desired point during execution.
