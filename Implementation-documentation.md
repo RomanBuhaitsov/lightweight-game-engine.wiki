@@ -124,22 +124,10 @@ The EntityFactory class is defined as follows:
 ```
 class EntityFactory {
 public:
-  enum EntityFactoryType {
-    ENTITYFACTORY_PLAYER = 0,
-    ENTITYFACTORY_TILE,
-    ENTITYFACTORY_COIN,
-    ENTITYFACTORY_MAX
-  };
-
-  static const std::string& EnumToString(EntityFactoryType type);
-
   static Entity* createTile(int pos_x, int pos_y, SDL_Texture* texture, MessageBus* message_bus);
   static Entity* createPlayer(int pos_x, int pos_y, SDL_Texture* texture, MessageBus* message_bus);
   static Entity* createAnimation(int pos_x, int pos_y, SDL_Texture* texture, MessageBus* message_bus, int animation_speed, const std::initializer_list<Uint16>& numFrames, std::string track_title, int width, int length);
   static Entity* createCoin(int pos_x, int pos_y, SDL_Texture* texture, MessageBus* message_bus);
-
-private:
-  static const std::string enumString[ENTITYFACTORY_MAX + 1];
 };
 ```
 Using the EntityFactory, you can create game objects with predefined configurations. Feel free to extend these methods to simplify the creation of game objects in your specific game.
