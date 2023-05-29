@@ -1,4 +1,6 @@
-## Lightweight Game Engine: Technical Documentation
+# Lightweight Game Engine: Technical Documentation
+
+## Preface
 
 The Lightweight Game Engine is a comprehensive, cross-platform boilerplate code designed to streamline the development of 2D games in C++. It is compatible with Linux, Windows, and MacOS platforms. The engine incorporates a variety of essential features such as sound management, I/O management, sprites, game objects, physics, camera, texture management, rendering, and level management.
 
@@ -14,12 +16,15 @@ Project configuration is managed through environment variables in the Config cla
 ### Dependency Management
 The engine relies on the vcpkg package for dependency management. vcpkg is an open-source C++ library management tool that simplifies the process of acquiring, building, and managing C++ libraries across different platforms.
 
-## 1. Overall structure
-## 2. Design patterns
-## 3. Game Window & Game Loop
-## 4. Interactive components
-## 5. Non-interactive components
-## 6. Game objects
+
+## Table of contents
+
+### 1. Overall structure
+### 2. Design patterns
+### 3. Game Window & Game Loop
+### 4. Interactive components
+### 5. Non-interactive components
+### 6. Game objects
 
 ### 1. Overall structure
 
