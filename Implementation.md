@@ -1,7 +1,7 @@
 ## Implementation documentation
 
 ## 1. Interacting with `MessageBus`
-## 2. Creating levels with LevelBuilder
+## 2. Creating levels with `LevelBuilder`
 ## 3. Creating new game objects
 
 ## 1. Interacting with `MessageBus`
