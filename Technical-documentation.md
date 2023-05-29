@@ -22,9 +22,10 @@ The engine relies on the vcpkg package for dependency management. vcpkg is an op
 ### 1. Overall structure
 ### 2. Design patterns
 ### 3. Game Window & Game Loop
-### 4. Interactive components
-### 5. Non-interactive components
-### 6. Game objects
+### 4. Level Manager
+### 5. Interactive components
+### 6. Non-interactive components
+### 7. Game objects
 
 ### 1. Overall structure
 
@@ -144,7 +145,17 @@ void GameLoop::onNotify(Message message) {
 
 This events stop the game loop execution, which is disabling the game.
 
-### 4. Interactive components
+### 4. Level Manager: Controlling the game world
+
+The LevelManager class is responsible for managing levels within the game. A level represents a specific location or area within the game and should not be exclusively associated with traditional level-based gameplay, where players progress through sequential levels. While our implementation does support such behavior, it is not the primary use case.
+
+Each level object has the ability to navigate to the previous and next levels. Although this may initially appear to be an unnecessary implementation of a doubly-linked list, there is a distinct purpose behind it. By structuring the collection of levels in this manner, we enable a more flexible and versatile game world.
+
+If the collection of levels were implemented as a linear, one-dimensional list, it would impose significant limitations on the game world. Players would only be able to explore the world in a fixed, predefined order. This would become problematic in scenarios where players need to return to a specific location, such as a town, after completing a mission. Without the linked nodes structure, additional external logic would be required to manage the desired order of level execution, or redundant copies of the "town" level would need to be inserted after each mission level.
+
+By implementing the levels as linked nodes, we provide a higher degree of versatility in defining the game world. Taking the example of the player's mission, to return to the town, it simply requires assigning the "town" node as the next element after the last level of the mission, effectively creating a cycle in the levels graph. This approach also allows for the creation of expansive game worlds where players have complete freedom to explore different areas and locations.
+
+### 5. Interactive components
 Interactive components are classes that inherit from `BusNode` class, therefore these components can emit and receive events:
 - Position
 - Physics
